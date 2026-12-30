@@ -119,6 +119,35 @@ alter table public.expenses enable row level security;
 alter table public.expense_sharers enable row level security;
 alter table public.settlements enable row level security;
 
+-- Permisos de taula: sense aquests GRANT, PostgREST respon
+-- «permission denied» encara que les polítiques RLS siguin correctes
+-- (els projectes nous de Supabase no exposen les taules automàticament).
+-- Només `authenticated`; RLS decideix quines files veu cadascú.
+revoke all on public.profiles, public.groups, public.group_members,
+  public.expenses, public.expense_sharers, public.settlements
+  from public, anon;
+grant select, insert, update on public.profiles to authenticated;
+grant select, update, delete on public.groups to authenticated;
+grant select on public.group_members to authenticated;
+grant select, insert, update, delete on public.expenses to authenticated;
+grant select, insert, delete on public.expense_sharers to authenticated;
+grant select, insert, delete on public.settlements to authenticated;
+
+-- Temps real: afegir les taules a la publicació (idempotent).
+do $$
+declare t text;
+begin
+  foreach t in array array['groups','group_members','expenses','expense_sharers','settlements']
+  loop
+    if not exists (
+      select 1 from pg_publication_tables
+      where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = t
+    ) then
+      execute format('alter publication supabase_realtime add table public.%I', t);
+    end if;
+  end loop;
+end $$;
+
 drop policy if exists profiles_select_own on public.profiles;
 create policy profiles_select_own on public.profiles
   for select to authenticated using (id = auth.uid());

@@ -1,5 +1,5 @@
 /* Dividia service worker: app shell + runtime cache, offline bàsic. */
-const CACHE = 'dividia-v2-app-v1'
+const CACHE = 'dividia-v2-app-v2'
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/logo.svg', '/icons/icon-192.png', '/icons/icon-512.png']
 
 self.addEventListener('install', (event) => {

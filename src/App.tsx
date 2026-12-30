@@ -154,7 +154,15 @@ export default function App() {
 
   const reload = useCallback(async () => {
     try {
-      const loaded = await loadAll()
+      const loaded = await Promise.race([
+        loadAll(),
+        new Promise<never>((_, reject) =>
+          window.setTimeout(
+            () => reject(new Error('El servidor triga massa a respondre. Comprova la connexió i torna-ho a provar.')),
+            15000,
+          ),
+        ),
+      ])
       setState(loaded.state)
       setMeta(loaded.meta)
       setReadOnly(false)
