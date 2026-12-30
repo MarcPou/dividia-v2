@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Dividia">
+  <defs>
+    <clipPath id="rounded">
+      <rect width="512" height="512" rx="112"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#rounded)">
+    <rect width="256" height="512" fill="#3730a3"/>
+    <rect x="256" width="256" height="512" fill="#ff6b6b"/>
+    <path d="M160 366 V146 H246 C318 146 348 192 348 256 C348 320 318 366 246 366 H160 Z"
+          fill="none" stroke="#ffffff" stroke-width="38" stroke-linejoin="round"/>
+    <circle cx="256" cy="256" r="18" fill="#ffffff"/>
+  </g>
+</svg>
